@@ -1,0 +1,39 @@
+<div class="page">
+  <h1>CSV Import</h1>
+  <p class="subtitle">Upload accounts and locations CSV files for validation and import.</p>
+
+  <form class="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="accounts">Accounts CSV</label>
+      <input id="accounts" type="file" accept=".csv" (change)="onAccountsSelected($event)" />
+      @if (accountsFile) {
+        <span class="filename">{{ accountsFile.name }}</span>
+      }
+    </div>
+    <div class="field">
+      <label for="locations">Locations CSV</label>
+      <input id="locations" type="file" accept=".csv" (change)="onLocationsSelected($event)" />
+      @if (locationsFile) {
+        <span class="filename">{{ locationsFile.name }}</span>
+      }
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Importing…' : 'Submit' }}
+      </button>
+    </div>
+  </form>
+
+  @if (errorMessage) {
+    <div class="error">{{ errorMessage }}</div>
+  }
+
+  @if (responseJson) {
+    <div class="response">
+      <label>Response (JSON)</label>
+      <textarea readonly rows="20" [value]="responseJson"></textarea>
+    </div>
+  }
+</div>
+
+<router-outlet />
