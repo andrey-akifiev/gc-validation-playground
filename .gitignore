@@ -165,6 +165,8 @@ atlassian-ide-plugin.xml
 
 ## Test data
 test-data/
+TestData/
+DataSources/
 
 ## OS
 .DS_Store
